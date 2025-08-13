@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Koduck | The Coded Duck of Sui</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Rubik&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@3.3.0/tsparticles.bundle.min.js"></script>
+  <style>
+    :root {
+      --primary: #00e5ff;
+      --bg: #060b13;
+      --text: #d0faff;
+      --accent: #00ffd5;
+      --glass: rgba(255, 255, 255, 0.05);
+      --border: rgba(0, 255, 213, 0.3);
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html, body {
+      font-family: 'Orbitron', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+    #tsparticles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+    header {
+      padding: 6rem 1rem 4rem;
+      text-align: center;
+      backdrop-filter: blur(6px);
+      background: linear-gradient(to bottom, rgba(6,11,19,0.9), transparent);
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+    header .logo {
+      width: 110px;
+    }
+    h1 {
+      font-size: 2.4rem;
+      color: var(--accent);
+      margin: 1rem 0;
+      text-shadow: 0 0 8px var(--accent);
+    }
+    .hero-btns {
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn {
+      display: inline-block;
+      margin: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      background: var(--glass);
+      color: var(--accent);
+      font-weight: bold;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      backdrop-filter: blur(4px);
+      transition: 0.3s;
+    }
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px var(--accent);
+    }
+    .ca-fixed {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      background: var(--glass);
+      padding: 0.6rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 999;
+      backdrop-filter: blur(6px);
+    }
+    .ca-fixed code {
+      color: var(--accent);
+    }
+    .copy-btn {
+      background: var(--accent);
+      color: #000;
+      border: none;
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 0.3rem;
+    }
+    .copy-feedback {
+      opacity: 0;
+      transition: opacity 0.4s;
+      font-size: 0.8rem;
+      color: #00ffae;
+      margin-top: 0.4rem;
+    }
+    .koduck-mascot {
+      height: 80px;
+      z-index: 3;
+    }
+    .glow-loop {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .circle-container {
+      position: relative;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: fillLoop 4s ease-in-out infinite;
+      background: radial-gradient(circle at center, #00ffee44 0%, transparent 80%);
+      box-shadow: 0 0 20px #00ffee44;
+    }
+    @keyframes fillLoop {
+      0%, 100% { background: radial-gradient(circle at center, #00ffee11 0%, transparent 80%); }
+      50% { background: radial-gradient(circle at center, #00ffee88 0%, transparent 80%); }
+    }
+    .rain {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 40px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .rain span {
+      position: absolute;
+      width: 2px;
+      height: 10px;
+      background: #00ffee;
+      animation: rain 1.2s linear infinite;
+      opacity: 0.6;
+    }
+    @keyframes rain {
+      0% { transform: translateY(-10px); opacity: 0.3; }
+      50% { opacity: 1; }
+      100% { transform: translateY(40px); opacity: 0; }
+    }
+    .tokenomics {
+      padding: 4rem 1rem;
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .tokenomics h2 {
+      font-size: 2.2rem;
+      margin-bottom: 2rem;
+      color: var(--accent);
+    }
+    .tokenomics .row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+    }
+    .tokenomics .item {
+      flex: 1 1 200px;
+      margin: 1rem;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--glass);
+      backdrop-filter: blur(6px);
+    }
+    .audio-player {
+      position: fixed;
+      top: 1rem;
+      left: 1rem;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      padding: 0.6rem 1rem;
+      border-radius: 12px;
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      z-index: 999;
+    }
+    .audio-player button {
+      background: var(--accent);
+      color: #000;
+      border: none;
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+    .audio-player input[type="range"] {
+      accent-color: var(--accent);
+      height: 4px;
+    }
+    .mini-ai {
+      width: 24px;
+      height: 24px;
+      border: 2px solid var(--accent);
+      border-radius: 50%;
+      position: relative;
+      animation: floatAI 2s ease-in-out infinite;
+    }
+    .mini-ai .eye {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 5px var(--accent);
+    }
+    .mini-ai .antenna {
+      position: absolute;
+      top: -8px;
+      left: 10px;
+      width: 4px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 2px;
+      animation: blink 1s infinite;
+    }
+    @keyframes floatAI {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 1.6rem;
+      }
+      .btn {
+        padding: 0.5rem 1rem;
+      }
+      .tokenomics .row {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="tsparticles"></div>
+
+  <header>
+    <img src="images/logo.png" alt="Koduck Logo" class="logo">
+    <h1>#1 Duck on Sui — Catch the Wave Before It’s Gone</h1>
+    <div class="hero-btns">
+      <a href="https://t.me/koducktheduck" class="btn" target="_blank">Telegram</a>
+      <a href="https://dexscreener.com/sui/0xd1ef178b9baa05252b34c182062b1b8bd44f41b321481495061d5c1098d8cb31" class="btn" target="_blank">Dexscreener</a>
+      <a href="https://7k.ag/swap/SUI-0x6fee0f4d3e36392531550e1afd2bd879b1326959b2d4870eb7ccea9c69bc144f::koduck::KODUCK" class="btn" target="_blank">Trade</a>
+      <a href="https://x.com/koducktheduck" class="btn" target="_blank">X</a>
+      <a href="https://www.tiktok.com/@koduck_sui" class="btn" target="_blank">TikTok</a>
+      <a href="https://linktr.ee/codedduck" class="btn" target="_blank">Linktree</a>
+    </div>
+  </header>
+
+  <div class="ca-fixed">
+    <code>0x6fee...144f</code>
+    <button class="copy-btn" onclick="copyCA()">Copy</button>
+    <div id="copyFeedback" class="copy-feedback">Copied!</div>
+    <div class="glow-loop">
+      <div class="circle-container">
+        <img src="images/koduck001.png" alt="Koduck Mascot" class="koduck-mascot" />
+        <div class="rain">
+          <span style="left: 10%; animation-delay: 0s"></span>
+          <span style="left: 30%; animation-delay: 0.2s"></span>
+          <span style="left: 50%; animation-delay: 0.4s"></span>
+          <span style="left: 70%; animation-delay: 0.6s"></span>
+          <span style="left: 90%; animation-delay: 0.8s"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="audio-player">
+    <div class="mini-ai">
+      <div class="eye"></div>
+      <div class="antenna"></div>
+    </div>
+    <audio id="bgm" src="audio/music001.mp3" loop autoplay></audio>
+    <button onclick="toggleAudio()">🔊</button>
+    <input type="range" min="0" max="1" step="0.01" onchange="setVolume(this.value)" value="0.25">
+  </div>
+
+  <section class="tokenomics">
+    <h2>Tokenomics</h2>
+    <div class="row">
+      <div class="item">
+        <h3>Community</h3>
+        <p>80% — 100% Fair Launch!</p>
+      </div>
+      <div class="item">
+        <h3>Burned</h3>
+        <p>18% — Destroyed Forever!</p>
+      </div>
+      <div class="item">
+        <h3>Team</h3>
+        <p>2% — Locked for Ops & Future</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const audio = document.getElementById("bgm");
+    audio.volume = 0.25;
+
+    function toggleAudio() {
+      if (audio.paused) audio.play();
+      else audio.pause();
+    }
+
+    function setVolume(val) {
+      audio.volume = val;
+    }
+
+    function copyCA() {
+      navigator.clipboard.writeText("0x6fee0f4d3e36392531550e1afd2bd879b1326959b2d4870eb7ccea9c69bc144f::koduck::KODUCK");
+      const feedback = document.getElementById("copyFeedback");
+      feedback.style.opacity = '1';
+      setTimeout(() => {
+        feedback.style.opacity = '0';
+      }, 2000);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f8ff;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  color: #222;
+}
+.logo {
+  width: 100px;
+  margin-top: 20px;
+}
+header h1 {
+  margin: 10px 0;
+  font-size: 24px;
+}
+.buttons {
+  margin: 15px 0;
+}
+.btn {
+  background: #007bff;
+  color: white;
+  padding: 10px 20px;
+  margin: 0 5px;
+  text-decoration: none;
+  border-radius: 5px;
+}
+section {
+  padding: 30px 10px;
+}
+section h2 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+.main-img {
+  width: 250px;
+  max-width: 90%;
+  margin-bottom: 10px;
+}
+.memes img {
+  width: 150px;
+  margin: 10px;
+  border-radius: 8px;
+}
+footer {
+  background: #e0e0e0;
+  padding: 20px;
+  margin-top: 30px;
+}
+footer a {
+  color: #007bff;
+  text-decoration: none;
+}
